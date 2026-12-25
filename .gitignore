@@ -49,3 +49,6 @@ Thumbs.db
 mlflow.db
 mlflow.db-shm
 mlflow.db-wal
+
+# Checkpoints Spark Structured Streaming
+checkpoints/

@@ -8,8 +8,7 @@
         "n_transactions": 20000,
         "fraud_rate": 0.03,
         "output_file": "data/raw/transactions.csv",
-        "drift_mode": false
-    },
+        "drift_mode": false   },
 
     "features": {
         "numeric": [
