@@ -1,0 +1,57 @@
+{
+    "project": {
+        "name": "bank-fraud-detection",
+        "random_seed": 42
+    },
+
+    "data": {
+        "n_transactions": 20000,
+        "fraud_rate": 0.03,
+        "output_file": "data/raw/transactions.csv",
+        "drift_mode": false
+    },
+
+    "features": {
+        "numeric": [
+            "amount",
+            "hour"
+        ],
+        "categorical": [
+            "merchant",
+            "country"
+        ],
+        "target": "is_fraud"
+    },
+
+    "kafka": {
+        "bootstrap_servers": "localhost:9092",
+        "input_topic": "bank-transactions",
+        "alert_topic": "fraud-alerts",
+        "consumer_group": "fraud-detection-group"
+    },
+
+    "model": {
+        "experiment_name": "Bank-Fraud-Detection",
+        "registered_model_name": "FraudDetection",
+        "production_alias": "production",
+        "quality_gate": {
+            "metric": "pr_auc",
+            "minimum_value": 0.30
+        }
+    },
+
+    "mysql": {
+        "host": "localhost",
+        "port": 3306,
+        "database": "fraud_detection",
+        "transactions_table": "transactions",
+        "alerts_table": "fraud_alerts"
+    },
+
+    "monitoring": {
+        "drift_detection": true,
+        "drift_threshold": 0.30,
+        "prometheus_port": 8000,
+        "grafana_port": 3000
+    }
+}
