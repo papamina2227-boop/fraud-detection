@@ -45,3 +45,7 @@ Thumbs.db
 # IDE
 .idea/
 .vscode/
+# Base de données MLflow
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
