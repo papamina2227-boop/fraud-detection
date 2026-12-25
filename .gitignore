@@ -10,11 +10,10 @@ __pycache__/
 !.env.example
 
 # Données
-data/raw/*
+data/raw/transactions.csv
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-!data/raw/*.dvc
 !data/processed/*.dvc
 
 # Modèles entraînés
