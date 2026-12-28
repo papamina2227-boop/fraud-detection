@@ -1,4 +1,5 @@
 import json
+import os
 import joblib
 import mlflow
 import mlflow.sklearn
@@ -32,7 +33,12 @@ client = MlflowClient()
 # 2. Chargement des données
 # --------------------------------------------------
 
-data_path = ROOT_DIR / "data/raw/transactions.csv"
+data_path = Path(
+    os.getenv(
+        "FRAUD_DATA_PATH",
+        str(ROOT_DIR / "data/raw/transactions.csv")
+    )
+)
 
 df = pd.read_csv(data_path)
 

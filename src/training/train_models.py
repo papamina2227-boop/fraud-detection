@@ -1,4 +1,5 @@
 import json
+import os
 import joblib
 import pandas as pd
 
@@ -24,7 +25,12 @@ from sklearn.metrics import (
 # Chemins du projet
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-DATA_FILE = PROJECT_ROOT / "data" / "raw" / "transactions.csv"
+DATA_FILE = Path(
+    os.getenv(
+        "FRAUD_DATA_PATH",
+        str(PROJECT_ROOT / "data" / "raw" / "transactions.csv")
+    )
+)
 MODEL_DIR = PROJECT_ROOT / "models"
 REPORT_DIR = PROJECT_ROOT / "reports"
 
