@@ -1,0 +1,7 @@
+numpy==1.26.4
+pandas==2.2.0
+scikit-learn==1.4.0
+joblib==1.6.0
+pandera==0.18.0
+multimethod<2
+pytest==8.0.0
